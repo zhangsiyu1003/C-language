@@ -15,7 +15,7 @@
 //	{
 //		sum += arr[i];
 //	}
-//	avg = sum / 10;
+//	avg = sum*1.0 / 10;
 //	printf("%lf", avg);
 //	return 0;
 //}
@@ -47,20 +47,20 @@
 //	return 0;
 //}
 
-//辗转相除法求余数
-#include<stdio.h>
-int main()
-{
-	int a;
-	int b;
-	scanf("%d %d", &a, &b);
-	int c = a % b;
-	while (c)
-	{
-		a = b;
-		b = c;
-		c = a % b;
-	}
-	printf("%d", b);
-	return 0;
-}
+////辗转相除法求余数
+//#include<stdio.h>
+//int main()
+//{
+//	int a;
+//	int b;
+//	scanf("%d %d", &a, &b);
+//	int c = a % b;
+//	while (c)
+//	{
+//		a = b;
+//		b = c;
+//		c = a % b;
+//	}
+//	printf("%d", b);
+//	return 0;
+//}
