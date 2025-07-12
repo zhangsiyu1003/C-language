@@ -1,8 +1,7 @@
-#define _CRT_SECURE_NO_WARNINGS 1
 #include <stdio.h>
 
 int main() {
-    char arr[50] = {};
+    char arr[10000];
     gets(arr);
     char* p = arr;
     char* p2 = p;
@@ -10,8 +9,10 @@ int main() {
     {
         p2 = p2 + 1;
     }
+    p2--;
     int i;
-    for (i = 0; i < (p2 - p - 1); i++)
+    int n = p2-p+1;
+    for (i = 0; i < n; i++)
     {
         printf("%c", *p2);
         p2 = p2 - 1;
