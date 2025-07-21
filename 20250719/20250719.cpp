@@ -28,52 +28,52 @@
 //	return 0;
 //}
 
-//在屏幕上打印杨辉三角。
-//1
-//1 1
-//1 2 1
-//1 3 3 1
-
-#include<stdio.h>
-
-void Func(int arr[][10], int n)
-{
-	for (int i = 0; i < n; i++)
-	{
-		for (int j = 0; j <= i; j++)
-		{
-			if (j == 0)
-			{
-				arr[i][j] = 1;
-			}
-			else if (i == j)
-			{
-				arr[i][j] = 1;
-			}
-			else
-			{
-				arr[i][j] = arr[i - 1][j - 1] + arr[i - 1][j];
-			}
-		}
-	}
-}
-
-void PrintfArr(int arr[][10], int n)
-{
-	for (int i = 0; i < n; i++)
-	{
-		for (int j = 0; j <= i; j++)
-		{
-			printf("%d ", arr[i][j]);
-		}
-		printf("\n");
-	}
-}
-
-int main()
-{
-	int arr[10][10] = { 0 };
-	Func(arr, 10);
-	PrintfArr(arr, 10);
-	return 0;
-}
+////在屏幕上打印杨辉三角。
+////1
+////1 1
+////1 2 1
+////1 3 3 1
+//
+//#include<stdio.h>
+//
+//void Func(int arr[][10], int n)
+//{
+//	for (int i = 0; i < n; i++)
+//	{
+//		for (int j = 0; j <= i; j++)
+//		{
+//			if (j == 0)
+//			{
+//				arr[i][j] = 1;
+//			}
+//			else if (i == j)
+//			{
+//				arr[i][j] = 1;
+//			}
+//			else
+//			{
+//				arr[i][j] = arr[i - 1][j - 1] + arr[i - 1][j];
+//			}
+//		}
+//	}
+//}
+//
+//void PrintfArr(int arr[][10], int n)
+//{
+//	for (int i = 0; i < n; i++)
+//	{
+//		for (int j = 0; j <= i; j++)
+//		{
+//			printf("%d ", arr[i][j]);
+//		}
+//		printf("\n");
+//	}
+//}
+//
+//int main()
+//{
+//	int arr[10][10] = { 0 };
+//	Func(arr, 10);
+//	PrintfArr(arr, 10);
+//	return 0;
+//}
