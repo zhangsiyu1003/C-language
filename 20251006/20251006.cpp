@@ -82,10 +82,45 @@ void SListTest01()
 void SListTest02()
 {
 	SLTNode* plist = NULL;
-	SLTPushBack(&plist,1);
-	SLTPushBack(&plist,2);
-	SLTPushBack(&plist,3);
-	SLTPushBack(&plist,4);
+	SLTPushBack(&plist, 1);
+	SLTPushBack(&plist, 2);
+	SLTPushBack(&plist, 3);
+	SLTPushBack(&plist, 4);
+	SLTPrint(plist);
+	SLTNode* find = SLTFind(plist, 3);
+	/*if (find == NULL)
+	{
+		printf("没有找到!\n");
+	}
+	else
+	{
+		printf("找到了!\n");
+	}*//*
+	SLTInsert(&plist, find, 11);*/
+	/*SLTPrint(plist);*/
+	//SLTInsertAfter(find, 11);
+	//SLTPrint(plist);
+	/*SLTEraseAfter(find);
+	SLTPrint(plist);*/
+	
+    /*SLTPopBack(&plist);
+    SLTPrint(plist);
+    SLTPopBack(&plist);
+    SLTPrint(plist);
+    SLTPopBack(&plist);
+    SLTPrint(plist);
+    SLTPopBack(&plist);
+    SLTPrint(plist);*/
+
+
+	//// 测试头插
+	//SLTPushFront(&plist, 1);
+	//SLTPushFront(&plist, 2);
+	//SLTPushFront(&plist, 3);
+	//SLTPushFront(&plist, 4);
+	//SLTPrint(plist);
+
+	SListDestroy(&plist);
 	SLTPrint(plist);
 }
 

@@ -30,11 +30,12 @@ SLTNode* SLTBuyNode(SLTDataType x)
 // Á´±í²åÈë
 void SLTPushBack(SLTNode** pphead, SLTDataType x) // ÕâÀïÐèÒªÓÃ¶þ¼¶Ö¸Õë´«ÈëÍ·½áµã£¨´«Ö·£©
 {
+	assert(pphead); // È·±£pphead²»Îª¿Õ£¨ÎÞ·¨¶ÔNULL½øÐÐ½âÒýÓÃ£©
 	// ÉêÇëÐÂ½áµã£ºÒòÎªÍ·²åºÍÎ²²å¶¼ÐèÒªÉêÇë½áµã£¬ËùÒÔ¿ÉÒÔ½«ÉêÇë½áµãÐ´³ÉÒ»¸öº¯Êý
 	SLTNode* newnode = SLTBuyNode(x);
 	// Á´±íÎ²²å´æÔÚ¿ÕÁ´±íºÍ·Ç¿ÕÁ´±íÁ½ÖÖÇé¿ö
 	// ¿ÕÁ´±í
-	if (*pphead == NULL) // ¿ÕÁ´±í
+	if (*pphead == NULL) // *pphead´ú±íÖ¸ÏòµÚÒ»¸ö½áµãµÄÖ¸Õë£¬Îª¿Õ±íÊ¾¿ÕÁ´±í
 	{
 		*pphead = newnode; // Ö±½Ó½«pheadÖ¸ÏòÐÂ½áµã
 	}
@@ -51,7 +52,137 @@ void SLTPushBack(SLTNode** pphead, SLTDataType x) // ÕâÀïÐèÒªÓÃ¶þ¼¶Ö¸Õë´«ÈëÍ·½áµ
 	}
 }
 
-void SLTPushFront(SLTNode* phead, SLTDataType x)
+void SLTPushFront(SLTNode** pphead, SLTDataType x)
 {
+	assert(pphead); // È·±£pphead²»Îª¿Õ
+	// Í·²åÎÞÐèÅÐ¶ÏÊÇ·ñÎª¿ÕÁ´±í
+	SListNode* newnode = SLTBuyNode(x); // ÉêÇëÒ»¿éÐÂ¿Õ¼äÓÃÀ´±£´æÐÂ½áµã
+	newnode->next = *pphead; // ½«ÐÂ½áµãµÄnextÖ¸ÕëÖ¸Ïòµ±Ç°µÄÍ·½áµã
+	*pphead = newnode; // ½«Í·Ö¸ÕëÖ¸ÏòÐÂ½áµã
+}
 
+// Á´±íÉ¾³ý
+void SLTPopBack(SLTNode** pphead)
+{
+	assert(pphead && *pphead); // ÒòÎªÁ´±íÉ¾³ýÊ±Á´±íÖÐ±ØÐëÓÐÔªËØ£¬ËùÒÔÐèÒªÍ¬Ê±ÅÐ¶ÏÁ´±íÊÇ·ñÎª¿Õ
+	// Á´±íÎ²É¾ÓÐÁ½ÖÖÇé¿ö£ºÁ´±íÖÐÖ»ÓÐÒ»¸ö½áµãºÍÁ´±íÓÐ¶à¸ö½áµã
+	if ((*pphead)->next == NULL) // ->µÄÓÅÏÈ¼¶¸ßÓÚ*£¬ËùÒÔÐèÒª¼ÓÀ¨ºÅ¡£ppheadµÄÏÂÒ»¸ö½áµãÎªNULLÊ±ËµÃ÷Ö»ÓÐÒ»¸ö½áµã
+	{
+		free(*pphead); // Ö±½Ó½«*ppheadÊÍ·Å²¢ÖÃÎª¿Õ
+		*pphead = NULL;
+	}
+	else
+	{
+		SLTNode* prev = *pphead; // Î²½áµãµÄÇ°Ò»¸ö½áµã
+		SLTNode* ptail = *pphead; // Î²½áµã
+		while (ptail->next) // ÕÒÎ²½áµã
+		{
+			prev = ptail; // prevÖ¸ÏòÎ²½Úµãµ±Ç°Î»ÖÃ
+			ptail = ptail->next; // Î²½ÚµãÖ¸Ïòµ±Ç°½áµãµÄºóÒ»¸ö½áµã
+		}
+		// Ìø³öÑ­»·´ú±íptailµ±Ç°Ö¸ÏòµÄ½áµãÊÇÎ²½Úµã£¬ÊÍ·ÅÎ²½áµã²¢ÖÃÎª¿Õ
+		free(ptail);
+		ptail = NULL;
+		prev->next = NULL; // ÔÙ½«prev->nextÖ¸ÏòNULL
+	}
+}
+
+void SLTPopFront(SLTNode** pphead)
+{
+	assert(pphead && *pphead);
+	SLTNode* next = (*pphead)->next;
+	free(*pphead);
+	*pphead = next;
+}
+
+// ²éÕÒ
+SLTNode* SLTFind(SLTNode* phead, SLTDataType x)
+{
+	SLTNode* pcur = phead;
+	while (pcur)
+	{
+		if (pcur->data == x)
+		{
+			return pcur;
+		}
+		pcur = pcur->next;
+	}
+	return NULL;
+}
+
+// ÔÚÖ¸¶¨Î»ÖÃÖ®Ç°²åÈëÊý¾Ý
+void SLTInsert(SLTNode** pphead, SLTNode* pos, SLTDataType x)
+{
+	assert(pphead && *pphead);
+	assert(pos);
+	SLTNode* newnode = SLTBuyNode(x);
+	// Èôpos == *pphead£¬ËµÃ÷ÊÇÍ·²å
+	if (pos == *pphead)
+	{
+		SLTPushFront(pphead, x);
+	}
+	else
+	{
+		SLTNode* prev = *pphead;
+		while (prev->next != pos) // µ±prev->next²»µÈÓÚposÊ±£¬prevÏòºóÒÆ¶¯£¬ÏàµÈÊ±ÍË³öÑ­»·
+		{
+			prev = prev->next;
+		}
+		newnode->next = pos;
+		prev->next = newnode;
+	}
+}
+// ÔÚÖ¸¶¨Î»ÖÃÖ®ºó²åÈëÊý¾Ý
+void SLTInsertAfter(SLTNode* pos, SLTDataType x)
+{
+	assert(pos);
+	SLTNode* newnode = SLTBuyNode(x);
+	newnode->next = pos->next;
+	pos->next = newnode;
+}
+
+// É¾³ýpos½áµã
+void SLTErase(SLTNode** pphead, SLTNode* pos)
+{
+	assert(pphead && *pphead);
+	assert(pos);
+	// posÊÇÍ·½áµãÊ±£¬Ö±½Óµ÷ÓÃÍ·É¾
+	if (pos == *pphead)
+	{
+		SLTPopFront(pphead);
+	}
+	else
+	{
+		SLTNode* prev = *pphead;
+		while (prev->next != pos)
+		{
+			prev = prev->next;
+		}
+		prev->next = pos->next;
+		free(pos);
+		pos = NULL;
+	}
+}
+// É¾³ýposÖ®ºóµÄ½áµã
+void SLTEraseAfter(SLTNode* pos)
+{
+	assert(pos && pos->next);
+	SLTNode* del = pos->next;
+	pos->next = pos->next->next;
+	free(del);
+	del = NULL;
+}
+
+// Ïú»ÙÁ´±í
+void SListDestroy(SLTNode** pphead)
+{
+	assert(pphead && *pphead);
+	SLTNode* pcur = *pphead;
+	while (pcur)
+	{
+		SLTNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	*pphead = NULL;
 }
