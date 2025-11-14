@@ -12,12 +12,11 @@
  * };
  */
 struct ListNode* middleNode(struct ListNode* head) {
-    struct ListNode* fast = head, * slow = head;
-    while (fast->next != NULL && fast->next->next != NULL) {
+    struct ListNode* fast, * slow;
+    fast = head;
+    slow = head;
+    while (fast && fast->next) {
         fast = fast->next->next;
-        slow = slow->next;
-    }
-    if (fast->next != NULL) {
         slow = slow->next;
     }
     return slow;
